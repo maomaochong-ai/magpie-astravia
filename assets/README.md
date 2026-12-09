@@ -1,7 +1,7 @@
 # Vetta Icon
 
 `vetta-icon.png` is copied from the Vetta Desktop repository at commit
-`1793f66d177a5cb30b7b4e0e6593eacce69d513c`:
+`9c67e2e130c263135058415063c04584f71941fd`:
 
 `apps/desktop/src/renderer/public/icon.png`
 
