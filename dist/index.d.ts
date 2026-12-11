@@ -1,7 +1,7 @@
 /**
- * Vetta keeps its model providers in ~/.vetta/agent/models.json. With no `model`
- * key the Agents row is a switch: switching Vetta on writes `providers.magpie`
- * there, switching it off puts the file back. Vetta 0.6.27+ reads an entry marked
+ * Astravia keeps its model providers in ~/.astravia/agent/models.json. With no `model`
+ * key the Agents row is a switch: switching Astravia on writes `providers.magpie`
+ * there, switching it off puts the file back. Astravia 0.6.47+ reads an entry marked
  * `source: "magpie"` as owned by Magpie: it shows it read-only and leaves the key
  * in the file, so Magpie can still see it is connected.
  */
@@ -53,7 +53,7 @@ export interface ConnectInput {
   models?: MagpieModel[];
   decisionModels?: MagpieDecisionModel[];
 }
-export interface VettaModel {
+export interface AstraviaModel {
   id: string;
   name: string;
   input: ["text"] | ["text", "image"];
@@ -68,7 +68,7 @@ export interface VettaModel {
     cacheWrite: number;
   };
 }
-export declare function vettaModel(model: MagpieModel): VettaModel;
+export declare function astraviaModel(model: MagpieModel): AstraviaModel;
 /**
  * The whole provider is written and restored as one unit, as PiG's plugin does:
  * leaf-only writes would leave an empty provider behind after switching off.
@@ -85,7 +85,7 @@ export declare function connect({ gateway, models, decisionModels }?: ConnectInp
     headers: {
       "User-Agent": string;
     };
-    models: VettaModel[];
+    models: AstraviaModel[];
   };
 };
 //# sourceMappingURL=index.d.ts.map

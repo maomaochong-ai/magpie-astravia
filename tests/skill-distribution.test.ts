@@ -6,19 +6,19 @@ import { describe, expect, it } from "vitest";
 import { agent } from "../src/index.js";
 
 const execFileAsync = promisify(execFile);
-const skillDirectory = new URL("./fixtures/vetta-skill/", import.meta.url);
+const skillDirectory = new URL("./fixtures/astravia-skill/", import.meta.url);
 
-describe("Vetta Skill distribution", () => {
-  it("embeds Vetta's checked-in official icon for the Magpie Agent identity", async () => {
-    const icon = await readFile(new URL("../assets/vetta-icon.png", import.meta.url));
+describe("Astravia Skill distribution", () => {
+  it("embeds Astravia's checked-in official icon for the Magpie Agent identity", async () => {
+    const icon = await readFile(new URL("../assets/astravia-icon.png", import.meta.url));
 
     expect(agent.icon).toBe(`data:image/png;base64,${icon.toString("base64")}`);
-    expect(agent.ua).toEqual(["vetta"]);
+    expect(agent.ua).toEqual(["astravia"]);
   });
 
-  it("declares Vetta's dedicated Skills directory", () => {
-    expect(agent.library.instructions).toBe("~/.vetta/agent/AGENTS.md");
-    expect(agent.library.skills).toBe("~/.vetta/agent/skills");
+  it("declares Astravia's dedicated Skills directory", () => {
+    expect(agent.library.instructions).toBe("~/.astravia/agent/AGENTS.md");
+    expect(agent.library.skills).toBe("~/.astravia/agent/skills");
     expect(agent.library.skills).not.toContain(".agents/skills");
   });
 
@@ -27,7 +27,7 @@ describe("Vetta Skill distribution", () => {
     const payload = await readFile(new URL("references/payload.txt", skillDirectory), "utf8");
     const script = new URL("scripts/read-payload.mjs", skillDirectory);
 
-    expect(skill).toContain("name: vetta-resource-probe");
+    expect(skill).toContain("name: astravia-resource-probe");
     expect(skill).toContain("description: Read the attached resource");
     expect(skill).toContain("references/payload.txt");
     expect(payload.trim()).toBe("attached-resource");

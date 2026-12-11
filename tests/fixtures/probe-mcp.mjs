@@ -10,13 +10,13 @@ input.on("line", (line) => {
     result = {
       protocolVersion: request.params.protocolVersion,
       capabilities: { tools: {} },
-      serverInfo: { name: "vetta-probe", version: "1.0.0" },
+      serverInfo: { name: "astravia-probe", version: "1.0.0" },
     };
   } else if (request.method === "tools/list") {
     result = {
       tools: [
         {
-          name: "vetta_probe",
+          name: "astravia_probe",
           description: "Return a test marker",
           inputSchema: {
             type: "object",
@@ -26,9 +26,9 @@ input.on("line", (line) => {
         },
       ],
     };
-  } else if (request.method === "tools/call" && request.params.name === "vetta_probe") {
+  } else if (request.method === "tools/call" && request.params.name === "astravia_probe") {
     const text = request.params.arguments.text;
-    if (process.env.VETTA_PROBE_LOG) appendFileSync(process.env.VETTA_PROBE_LOG, `${text}\n`);
+    if (process.env.ASTRAVIA_PROBE_LOG) appendFileSync(process.env.ASTRAVIA_PROBE_LOG, `${text}\n`);
     result = { content: [{ type: "text", text: `probe-ok: ${text}` }] };
   } else {
     process.stdout.write(

@@ -1,8 +1,8 @@
-# Publishes magpie-vetta to npm when a version tag (v0.2.1, …) is pushed.
+# Publishes magpie-astravia to npm when a version tag (v0.2.1, …) is pushed.
 # npm trusted publishing (OIDC): no token is stored here, and npm attaches a
 # provenance statement tying the tarball to this repository and commit.
 # The npm side is set once, by a maintainer of the package:
-#   npm trust github magpie-vetta --file publish.yml --repo openvetta/magpie-vetta --allow-publish
+#   npm trust github magpie-astravia --file publish.yml --repo maomaochong-ai/magpie-astravia --allow-publish
 name: publish
 
 on:

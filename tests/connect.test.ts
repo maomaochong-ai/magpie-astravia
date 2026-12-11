@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { agent, connect, vettaModel } from "../src/index.js";
+import { agent, connect, astraviaModel } from "../src/index.js";
 
-const gateway = { url: "http://127.0.0.1:3425", v1: "http://127.0.0.1:3425/v1", key: "mk-vetta" };
+const gateway = {
+  url: "http://127.0.0.1:3425",
+  v1: "http://127.0.0.1:3425/v1",
+  key: "mk-astravia",
+};
 
-describe("Vetta model connection", () => {
-  it("writes into Vetta's models.json as a switch, without a model key", () => {
-    expect(agent.config).toBe("~/.vetta/agent/models.json");
+describe("Astravia model connection", () => {
+  it("writes into Astravia's models.json as a switch, without a model key", () => {
+    expect(agent.config).toBe("~/.astravia/agent/models.json");
     expect(agent.format).toBe("json");
     expect(agent).not.toHaveProperty("model");
   });
@@ -17,16 +21,16 @@ describe("Vetta model connection", () => {
     expect(result["providers.magpie"]).toMatchObject({
       source: "magpie",
       baseUrl: "http://127.0.0.1:3425/v1",
-      apiKey: "mk-vetta",
+      apiKey: "mk-astravia",
       api: "openai-completions",
-      headers: { "User-Agent": "Vetta" },
+      headers: { "User-Agent": "Astravia" },
       models: [{ id: "codex/gpt-6.1-sol", name: "GPT 6.1 Sol", input: ["text"], reasoning: false }],
     });
   });
 
-  it("maps efforts, images, limits and per-token prices to Vetta's model fields", () => {
+  it("maps efforts, images, limits and per-token prices to Astravia's model fields", () => {
     expect(
-      vettaModel({
+      astraviaModel({
         id: "claude/claude-opus-5-5",
         context: 200000,
         output: 400000,
